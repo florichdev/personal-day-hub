@@ -1,0 +1,147 @@
+[
+  {
+    "id": "fb-py-1",
+    "title": "FastAPI и SQLite в production: чистый репозиторий без тяжёлых ORM",
+    "summary": "Разбираем паттерны работы со встроенным sqlite3, WAL-режимом, типизированными запросами и миграциями для небольших и средних сервисов.",
+    "url": "https://habr.com/ru/hubs/python/articles/",
+    "category": "Python/Backend",
+    "source": "Habr Python",
+    "age_hours": 3
+  },
+  {
+    "id": "fb-py-2",
+    "title": "Асинхронные запросы в Python с httpx: таймауты, пулы и graceful fallback",
+    "summary": "Как параллельно опрашивать внешние RSS/API через asyncio.gather и не блокировать пользовательский интерфейс при сетевых сбоях.",
+    "url": "https://habr.com/ru/hubs/python/articles/",
+    "category": "Python/Backend",
+    "source": "Habr Python",
+    "age_hours": 18
+  },
+  {
+    "id": "fb-py-3",
+    "title": "Pydantic v2 in Practice: Validation Performance and Strict Schemas",
+    "summary": "Практический разбор ускорения валидации в Pydantic v2, вычисляемых полей и аккуратной сериализации ответов REST API.",
+    "url": "https://realpython.com/",
+    "category": "Python/Backend",
+    "source": "Real Python",
+    "age_hours": 9
+  },
+  {
+    "id": "fb-py-4",
+    "title": "Testing FastAPI Services with pytest and Isolated SQLite Fixtures",
+    "summary": "Как построить быстрый набор автотестов на pytest с изолированной временной базой данных и моками внешних HTTP-источников.",
+    "url": "https://realpython.com/",
+    "category": "Python/Backend",
+    "source": "Real Python",
+    "age_hours": 34
+  },
+  {
+    "id": "fb-ai-1",
+    "title": "Объяснимые рекомендательные системы: зачем прозрачные веса лучше чёрного ящика",
+    "summary": "Сравнение линейных адаптивных моделей с прозрачным скорингом и нейросетевых ранжировщиков в персональных продуктах.",
+    "url": "https://habr.com/ru/hubs/machine_learning/articles/",
+    "category": "AI/ML",
+    "source": "Habr AI/ML",
+    "age_hours": 4
+  },
+  {
+    "id": "fb-ai-2",
+    "title": "Локальные LLM-агенты для анализа рабочих заметок и планирования дня",
+    "summary": "Обзор легковесных моделей для структурирования задач и извлечения приоритетов без отправки данных в облако.",
+    "url": "https://habr.com/ru/hubs/machine_learning/articles/",
+    "category": "AI/ML",
+    "source": "Habr AI/ML",
+    "age_hours": 22
+  },
+  {
+    "id": "fb-ai-3",
+    "title": "Open-Weight Rerankers: Balancing Relevance, Recency and Diversity",
+    "summary": "Как комбинировать свежесть контента и пользовательские сигналы интереса, чтобы лента не схлопывалась в один источник.",
+    "url": "https://huggingface.co/blog",
+    "category": "AI/ML",
+    "source": "Hugging Face Blog",
+    "age_hours": 11
+  },
+  {
+    "id": "fb-ai-4",
+    "title": "Evaluating Feedback Loops in Personalization Engines",
+    "summary": "Ограничение весов (clamp), защита от накрутки кликов и контролируемый сброс состояния в адаптивных лентах.",
+    "url": "https://huggingface.co/blog",
+    "category": "AI/ML",
+    "source": "Hugging Face Blog",
+    "age_hours": 40
+  },
+  {
+    "id": "fb-web-1",
+    "title": "Модульный Vanilla JS в 2026: когда сборщик и фреймворк действительно лишние",
+    "summary": "Опыт создания быстрых интерфейсов на нативных ES-модулях, CSS Custom Properties и чистом DOM без 300 МБ node_modules.",
+    "url": "https://habr.com/ru/hubs/webdev/articles/",
+    "category": "Web/Frontend",
+    "source": "Habr Frontend",
+    "age_hours": 5
+  },
+  {
+    "id": "fb-web-2",
+    "title": "Тёмный монохром в интерфейсах: контраст, типографика и читаемость таблиц",
+    "summary": "Как проектировать сдержанную палитру с графитовыми поверхностями, тонкой сеткой и ненавязчивыми микроанимациями.",
+    "url": "https://habr.com/ru/hubs/webdev/articles/",
+    "category": "Web/Frontend",
+    "source": "Habr Frontend",
+    "age_hours": 26
+  },
+  {
+    "id": "fb-web-3",
+    "title": "Designing Instant Visual Feedback: Toasts, Live Badges and Optimistic UI",
+    "summary": "Почему мгновенное подтверждение действия и видимое объяснение изменений повышают доверие к интерфейсу.",
+    "url": "https://web.dev/blog",
+    "category": "Web/Frontend",
+    "source": "web.dev",
+    "age_hours": 14
+  },
+  {
+    "id": "fb-web-4",
+    "title": "Modern CSS Grid Layouts for Multi-Panel Personal Dashboards",
+    "summary": "Адаптивная трёхколоночная и двухколоночная компоновка дашбордов с плавным переходом к мобильному виду.",
+    "url": "https://web.dev/blog",
+    "category": "Web/Frontend",
+    "source": "web.dev",
+    "age_hours": 46
+  },
+  {
+    "id": "fb-tech-1",
+    "title": "Маленькие привычки и «мягкий режим»: как продуктовые команды удерживают ритм",
+    "summary": "Разбор поведенческого паттерна мини-целей: снижение порога входа после пропусков восстанавливает регулярность быстрее жёстких напоминаний.",
+    "url": "https://habr.com/ru/hubs/productpm/articles/",
+    "category": "Tech/Продукты",
+    "source": "Habr Tech",
+    "age_hours": 6
+  },
+  {
+    "id": "fb-tech-2",
+    "title": "Персональные дашборды дня: как объединить календарь, задачи и чтение без шума",
+    "summary": "Принципы спокойного софта (calm tech): минимум отвлекающих уведомлений, прозрачные настройки и контроль пользователя над алгоритмом.",
+    "url": "https://habr.com/ru/hubs/productpm/articles/",
+    "category": "Tech/Продукты",
+    "source": "Habr Tech",
+    "age_hours": 29
+  },
+  {
+    "id": "fb-tech-3",
+    "title": "Show HN: Local-First Personal Hubs Built on SQLite",
+    "summary": "Дискуссия о преимуществах локальных веб-приложений с хранением данных в одном файле SQLite и простым развёртыванием.",
+    "url": "https://news.ycombinator.com/",
+    "category": "Tech/Продукты",
+    "source": "Hacker News",
+    "age_hours": 15
+  },
+  {
+    "id": "fb-tech-4",
+    "title": "Why Transparent Algorithms Are Making a Comeback in Feed Readers",
+    "summary": "Пользователи всё чаще выбирают RSS-ридеры с ручными и объяснимыми правилами ранжирования вместо закрытых лент.",
+    "url": "https://news.ycombinator.com/",
+    "category": "Tech/Продукты",
+    "source": "Hacker News",
+    "age_hours": 52
+  }
+]
+

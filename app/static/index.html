@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Personal Day Hub — Календарь, привычки и адаптивная лента</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <h1 class="brand-title">Personal Day Hub</h1>
+      </div>
+
+      <nav class="main-tabs" aria-label="Разделы">
+        <button class="tab-btn is-active" data-tab="dashboard" id="tab-dashboard">
+          Обзор дня
+        </button>
+        <button class="tab-btn" data-tab="adaptation" id="tab-adaptation">
+          Адаптация и состояние
+          <span class="tab-counter" id="signals-counter">0</span>
+        </button>
+      </nav>
+
+      <div class="topbar-status">
+        <button class="btn btn-ghost btn-sm" id="btn-jump-today" title="Вернуться к сегодняшней дате">
+          Сегодня
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Экран 1: Обзор дня -->
+    <section id="view-dashboard" class="view-section is-active">
+      <div class="dashboard-grid">
+        <!-- Левая колонка: Профиль + Календарь + Привычки -->
+        <div class="left-column">
+          <!-- Блок 0: Профиль пользователя -->
+          <section class="card" aria-labelledby="profile-heading">
+            <div class="card-header card-header-centered">
+              <h2 class="card-title" id="profile-heading">Профиль пользователя</h2>
+              <p class="card-meta">Возраст, знак зодиака и интересы для персональной ленты</p>
+            </div>
+
+            <div class="profile-summary" id="profile-summary">
+              <div class="state-loading">Загрузка профиля…</div>
+            </div>
+
+            <form class="profile-date-form" id="profile-date-form" novalidate>
+              <label for="profile-birth-input" class="field-label">Дата рождения</label>
+              <div class="profile-date-row">
+                <input
+                  type="date"
+                  id="profile-birth-input"
+                  class="input input-sm"
+                  aria-label="Дата рождения"
+                />
+                <button type="submit" class="btn btn-primary btn-sm" id="btn-save-birth">
+                  Сохранить
+                </button>
+                <button
+                  type="button"
+                  class="btn btn-ghost btn-sm"
+                  id="btn-clear-birth"
+                  title="Очистить дату рождения"
+                >
+                  Очистить
+                </button>
+              </div>
+              <p class="form-error is-hidden" id="profile-birth-error" role="alert"></p>
+            </form>
+
+            <div class="divider"></div>
+
+            <div class="profile-interests-block">
+              <div class="sub-header">
+                <h3 class="sub-title">Интересы профиля</h3>
+                <span class="pill mono" id="profile-boost-badge">Бонус ×1.25</span>
+              </div>
+              <p class="card-meta profile-interests-hint">
+                Отмеченные темы сразу получают приоритет в ранжировании новостей.
+              </p>
+              <div class="interest-chips" id="profile-interests-list"></div>
+            </div>
+          </section>
+
+          <!-- Блок A1: Мини-календарь и события дня -->
+          <section class="card" aria-labelledby="calendar-heading">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title" id="calendar-heading">Календарь и задачи</h2>
+                <p class="card-meta" id="calendar-selected-label">—</p>
+              </div>
+              <div class="segmented" role="group" aria-label="Режим календаря">
+                <button class="seg-btn is-active" data-cal-view="week" id="cal-view-week">Неделя</button>
+                <button class="seg-btn" data-cal-view="month" id="cal-view-month">Месяц</button>
+              </div>
+            </div>
+
+            <div class="cal-nav">
+              <button class="icon-btn" id="cal-prev" aria-label="Предыдущий период">←</button>
+              <span class="cal-month-label" id="cal-month-label">—</span>
+              <button class="icon-btn" id="cal-next" aria-label="Следующий период">→</button>
+            </div>
+
+            <div class="cal-weekdays" aria-hidden="true">
+              <span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span>
+            </div>
+            <div class="cal-grid" id="cal-grid"></div>
+
+            <div class="divider"></div>
+
+            <div class="sub-header">
+              <h3 class="sub-title">События на выбранный день</h3>
+              <span class="muted-count" id="events-counter">0</span>
+            </div>
+
+            <ul class="event-list" id="event-list"></ul>
+
+            <form class="inline-form" id="event-form">
+              <input
+                type="text"
+                id="event-title-input"
+                class="input"
+                placeholder="Новое событие или задача…"
+                maxlength="140"
+                required
+              />
+              <div class="inline-form-row">
+                <input type="time" id="event-time-input" class="input input-sm" aria-label="Время" />
+                <select id="event-category-input" class="input input-sm" aria-label="Категория">
+                  <option value="Работа">Работа</option>
+                  <option value="Личное">Личное</option>
+                  <option value="Обучение">Обучение</option>
+                  <option value="Здоровье">Здоровье</option>
+                </select>
+                <button type="submit" class="btn btn-primary btn-sm">Добавить</button>
+              </div>
+            </form>
+          </section>
+
+          <!-- Блок A2: Привычки и Фокус дня -->
+          <section class="card" aria-labelledby="habits-heading">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title" id="habits-heading">Привычки</h2>
+                <p class="card-meta" id="habits-progress-label">Выполнено: 0 / 0</p>
+              </div>
+              <button class="btn btn-ghost btn-sm" id="btn-toggle-habit-form">+ Привычка</button>
+            </div>
+
+            <!-- Выбор/имитация слота времени чек-ина для прозрачной проверки Правила 2 -->
+            <div class="slot-sim-bar">
+              <label for="checkin-slot-select" class="slot-sim-label">
+                Время чек-ина:
+              </label>
+              <select id="checkin-slot-select" class="input input-xs">
+                <option value="auto">Авто (текущее время)</option>
+                <option value="morning">Утро (имитация)</option>
+                <option value="afternoon">День (имитация)</option>
+                <option value="evening">Вечер (имитация)</option>
+              </select>
+            </div>
+
+            <!-- Форма добавления привычки (скрыта по умолчанию) -->
+            <form class="habit-create-form is-hidden" id="habit-form">
+              <input
+                type="text"
+                id="habit-title-input"
+                class="input"
+                placeholder="Название привычки"
+                maxlength="100"
+                required
+              />
+              <div class="inline-form-row">
+                <input
+                  type="text"
+                  id="habit-category-input"
+                  class="input input-sm"
+                  placeholder="Категория"
+                  value="Продуктивность"
+                  maxlength="40"
+                />
+                <select id="habit-slot-input" class="input input-sm">
+                  <option value="morning">Утро</option>
+                  <option value="afternoon">День</option>
+                  <option value="evening">Вечер</option>
+                </select>
+              </div>
+              <input
+                type="text"
+                id="habit-mini-goal-input"
+                class="input input-sm"
+                placeholder="Мини-цель для мягкого режима (например: 5 минут)"
+                maxlength="140"
+              />
+              <div class="inline-form-actions">
+                <button type="button" class="btn btn-ghost btn-sm" id="btn-cancel-habit-form">Отмена</button>
+                <button type="submit" class="btn btn-primary btn-sm">Сохранить привычку</button>
+              </div>
+            </form>
+
+            <!-- Блок «Фокус дня» -->
+            <div class="focus-panel" id="focus-panel">
+              <div class="sub-header">
+                <h3 class="sub-title">Фокус дня</h3>
+                <span class="pill pill-accent">Адаптивный приоритет</span>
+              </div>
+              <div class="focus-list" id="focus-list"></div>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="sub-header">
+              <h3 class="sub-title">Все привычки</h3>
+              <span class="muted-count" id="habits-date-hint">—</span>
+            </div>
+            <ul class="habit-list" id="habit-list"></ul>
+          </section>
+        </div>
+
+        <!-- Правая колонка: Развлечения дня + Персональная лента новостей -->
+        <div class="right-column">
+          <!-- Блок Развлечения дня -->
+          <section class="card entertainment-card" aria-labelledby="entertainment-heading">
+            <div class="card-header card-header-centered entertainment-header">
+              <h2 class="card-title" id="entertainment-heading">Развлечения дня</h2>
+              <div class="entertainment-disclaimer" id="entertainment-disclaimer">
+                Развлекательный характер · гороскоп, установка дня, карта Таро и кубик созданы для лёгкого настроя и не являются прогнозом.
+              </div>
+            </div>
+
+            <div class="entertainment-error is-hidden" id="entertainment-error" role="alert"></div>
+
+            <div class="entertainment-grid" id="entertainment-grid">
+              <!-- Подраздел 1: Установка дня и гороскоп -->
+              <div class="ent-tile ent-tile-horoscope" id="ent-horoscope-box">
+                <div class="state-loading">Загрузка гороскопа и установки дня…</div>
+              </div>
+
+              <!-- Подраздел 2: Карта Таро дня -->
+              <div class="ent-tile ent-tile-centered" id="ent-tarot-box">
+                <div class="state-loading">Подготовка колоды…</div>
+              </div>
+
+              <!-- Подраздел 3: Виртуальный кубик d6 -->
+              <div class="ent-tile ent-tile-centered" id="ent-dice-box">
+                <div class="state-loading">Загрузка кубика…</div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Блок B — Персональная лента новостей -->
+          <section class="card news-card-container" aria-labelledby="news-heading">
+            <div class="card-header news-header">
+              <div>
+                <h2 class="card-title" id="news-heading">Персональная лента новостей</h2>
+                <p class="card-meta" id="news-status-detail">Оценка релевантности на основе ваших сигналов и интересов</p>
+              </div>
+              <div class="news-header-actions">
+                <span class="status-pill" id="news-mode-pill">—</span>
+                <button class="btn btn-secondary btn-sm" id="btn-refresh-news">
+                  Обновить ленту
+                </button>
+              </div>
+            </div>
+
+            <div class="news-filters" id="news-filters">
+              <div class="filter-group" id="news-view-filters">
+                <button class="chip is-active" data-news-filter="all">Все</button>
+                <button class="chip" data-news-filter="bookmarked">
+                  Закладки <span class="chip-count" id="bookmarked-count">0</span>
+                </button>
+              </div>
+              <div class="filter-group" id="news-category-filters"></div>
+            </div>
+
+            <div class="news-meta-strip">
+              <span id="news-visible-meta">Показано: 0</span>
+              <span class="mono-muted">score = свежесть × категория × источник × интерес</span>
+            </div>
+
+            <div class="news-list" id="news-list"></div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <!-- Экран 2: Панель «Адаптация и состояние» -->
+    <section id="view-adaptation" class="view-section">
+      <div class="card adaptation-hero">
+        <div>
+          <h2 class="card-title">Движок адаптации и состояние модели</h2>
+          <p class="card-meta">
+            Все веса новостей стартуют с <span class="mono">1.00</span> и ограничены диапазоном
+            <span class="mono" id="clamp-range-label">[0.20, 3.00]</span>.
+            Лайк и закладка работают как toggle (защита от накрутки), чтение учитывается 1 раз на новость.
+            «Сбросить адаптацию» обнуляет веса новостей, скрытия и журнал, сохраняя профиль, события и историю привычек.
+          </p>
+        </div>
+        <div class="reset-actions">
+          <button class="btn btn-secondary" id="btn-reset-adaptation">
+            Сбросить адаптацию
+          </button>
+          <button class="btn btn-danger-outline" id="btn-reset-demo">
+            Сбросить демо-данные
+          </button>
+        </div>
+      </div>
+
+      <div class="adaptation-grid">
+        <section class="card">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title">Веса категорий</h3>
+              <p class="card-meta">Начальный вес (1.00) → Текущий вес</p>
+            </div>
+            <span class="mono-muted">clamp [0.20, 3.00]</span>
+          </div>
+          <div class="weights-table" id="category-weights-list"></div>
+        </section>
+
+        <section class="card">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title">Веса источников</h3>
+              <p class="card-meta">Влияние конкретной RSS-ленты на скоринг</p>
+            </div>
+            <span class="mono-muted">8 источников</span>
+          </div>
+          <div class="weights-table" id="source-weights-list"></div>
+        </section>
+      </div>
+
+      <section class="card">
+        <div class="card-header">
+          <div>
+            <h3 class="card-title">Адаптация привычек</h3>
+            <p class="card-meta">Правило 1 (мягкий режим при 2+ пропусках) и Правило 2 (сдвиг слота при 2+ чек-инах в другое время) пересчитываются из истории чек-инов</p>
+          </div>
+        </div>
+        <div class="habit-adapt-grid" id="habit-adaptations-list"></div>
+      </section>
+
+      <section class="card">
+        <div class="card-header">
+          <div>
+            <h3 class="card-title">Журнал сигналов адаптации</h3>
+            <p class="card-meta">Последние события: время, действие, изменение весов и заметный эффект в ленте</p>
+          </div>
+          <span class="muted-count" id="log-count-label">0 записей</span>
+        </div>
+        <div class="log-list" id="adaptation-log-list"></div>
+      </section>
+    </section>
+  </main>
+
+  <!-- Плавающая кнопка «Наверх» -->
+  <button
+    type="button"
+    class="scroll-top-btn"
+    id="btn-scroll-top"
+    aria-label="Прокрутить наверх"
+    title="Наверх"
+  >
+    ↑ Наверх
+  </button>
+
+  <!-- Контейнер тостов -->
+  <div class="toast-stack" id="toast-stack" aria-live="polite" aria-atomic="true"></div>
+
+  <script type="module" src="/static/js/main.js"></script>
+</body>
+</html>
